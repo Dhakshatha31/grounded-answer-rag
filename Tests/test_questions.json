@@ -1,0 +1,89 @@
+[
+  {
+    "id": 1,
+    "question": "What is the household countable resource limit?",
+    "overrides": {},
+    "expected_keywords": ["$4,000", "resource"],
+    "expected_sources": ["§2.4.1"]
+  },
+  {
+    "id": 2,
+    "question": "What is the earnings disregard for a determination made on 5 March 2026?",
+    "overrides": {
+      "determination_date": "2026-03-05"
+    },
+    "expected_keywords": ["$175"],
+    "expected_sources": ["§6.4.1", "Amendment", "§5.1"]
+  },
+  {
+    "id": 3,
+    "question": "What was the earnings disregard for a determination made on 15 February 2026?",
+    "overrides": {
+      "determination_date": "2026-02-15"
+    },
+    "expected_keywords": ["$120"],
+    "expected_sources": ["§6.4.1"]
+  },
+  {
+    "id": 4,
+    "question": "A change of circumstances occurred on 20 February 2026. What reporting period applies for the recipient to report this change?",
+    "overrides": {
+      "event_date": "2026-02-20",
+      "determination_date": "2026-03-05"
+    },
+    "expected_keywords": ["10 calendar days", "10 days"],
+    "expected_sources": ["§4.3.2", "Amendment", "§5.2"]
+  },
+  {
+    "id": 5,
+    "question": "What is the sanction reduction percentage for a determination made on 10 March 2026?",
+    "overrides": {
+      "determination_date": "2026-03-10"
+    },
+    "expected_keywords": ["15 per cent", "15%"],
+    "expected_sources": ["§10.5.2", "Amendment", "§5.1"]
+  },
+  {
+    "id": 6,
+    "question": "What happens if a recipient fails to report a change of circumstances, but that change would have increased their award, for a determination made on 5 March 2026?",
+    "overrides": {
+      "determination_date": "2026-03-05"
+    },
+    "expected_keywords": ["must not be imposed", "no sanction"],
+    "expected_sources": ["§10.5.3A", "Amendment", "§4"]
+  },
+  {
+    "id": 7,
+    "question": "What are the income thresholds for determinations made on or after 1 March 2026?",
+    "overrides": {
+      "determination_date": "2026-03-01"
+    },
+    "expected_keywords": ["$1,225", "$1,650", "$2,075", "$2,500", "$2,925"],
+    "expected_sources": ["§6.6.1", "Amendment"]
+  },
+  {
+    "id": 8,
+    "question": "What is the speed limit on Calder County highways?",
+    "overrides": {},
+    "expected_keywords": ["I cannot answer this from the supplied Calder County policy documents."],
+    "expected_sources": []
+  },
+  {
+    "id": 9,
+    "question": "How is the award calculated for a claim period from 20 February 2026 to 15 March 2026?",
+    "overrides": {
+      "claim_start": "2026-02-20",
+      "claim_end": "2026-03-15",
+      "determination_date": "2026-03-20"
+    },
+    "expected_keywords": ["spanning", "apportioned", "7.4.3", "5.3"],
+    "expected_sources": ["§7.4.3", "§5.3", "Amendment"]
+  },
+  {
+    "id": 10,
+    "question": "What is the reporting period for a change of circumstances?",
+    "overrides": {},
+    "expected_keywords": ["Clarification Needed", "missing"],
+    "expected_sources": []
+  }
+]
