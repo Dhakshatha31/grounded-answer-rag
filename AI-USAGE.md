@@ -1,6 +1,6 @@
 # AI Usage Disclosure
 
-This project was built with the assistance of the AI Coding Assistant **Antigravity (by Google DeepMind)**.
+This project was built with the assistance of the AI Coding Assistant (by Google DeepMind).
 
 ## Scope of AI Assistance
 

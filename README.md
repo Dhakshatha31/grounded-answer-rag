@@ -1,11 +1,14 @@
 # Brite Spark 2026 — Problem 1: The Grounded Answer RAG
 
-A reliable, date-aware Retrieval-Augmented Generation (RAG) system that answers questions about the Calder County Household Support Program using ONLY the supplied policy documents. It handles transitional provisions and rules based on claim and determination dates.
+## Key Features
 
-## Solution Overview
-This RAG system loads the baseline consolidated policy manual (dated 31 December 2025) and Amendment No. 2026-01 (effective 1 March 2026) as separate files.
-Instead of feeding raw text directly to an LLM, a **temporal resolution engine** processes the input dates (caseworker determination date, claim dates, change of circumstances date) and resolves the active rules.
-A custom **hybrid keyword and section-ID retriever** extracts the most relevant clauses, and **Gemini 2.5 Flash** generates a structured, grounded response citing exact clauses.
+- **Grounded answers:** Responses are generated only from retrieved clauses in the supplied policy documents.
+- **Clause-level citations:** Answers identify the policy sections used to support the response.
+- **Date-aware reasoning:** Determination dates, change-of-circumstance dates, and claim periods are handled explicitly.
+- **Transitional-rule handling:** Amendment No. 2026-01 is resolved according to §§5.1, 5.2, and 5.3.
+- **Date clarification:** The system asks for missing dates instead of guessing when a question is date-sensitive.
+- **Unsupported-question refusal:** Questions outside the supplied Calder County policy documents receive a fixed refusal rather than an invented answer.
+- **Test coverage:** Offline unit tests cover retrieval and temporal rules, while the integration suite covers representative policy questions and amendment scenarios.
 
 ---
 
@@ -27,7 +30,7 @@ A custom **hybrid keyword and section-ID retriever** extracts the most relevant 
                                     [ Resolved active clauses ] 
                                               │
                                               ▼
-                                    [ Hybrid TF-IDF Retriever ] (Src/retriever.py)
+                                    [ TF-IDF Retriever + Section-ID Boosting ] (Src/retriever.py)
                                               │
                                               ▼
                                    [ Grounded LLM Answering ] (Src/answer.py)

@@ -7,7 +7,7 @@ This document logs key architectural decisions, assumptions, and future enhancem
 * **Separation of Amendment No. 2026-01:** The amendment is loaded as a separate text file. This mimics a real-world legal environment where a consolidated policy is referenced alongside a sequence of discrete amendments with different enactment dates.
 
 ## 2. Temporal Rule Representation and Resolution
-* **Dates as State Keys:** The temporal resolver in `Src/policy_rules.py` takes a specific tuple of dates (determination, change event, claim start, claim end) and updates the active policy manual's text *before* passing it to the retrieval and LLM steps.
+* **Dates as State Keys:** The temporal resolver in `Src/policy_rules.py` takes a specific tuple of dates (determination, change event, claim start, claim end) and The system updates the active policy context before retrieval and generation, so the LLM receives the rules applicable to the relevant dates rather than having to infer amendment applicability from raw amendment text.
 * **Resolving Transitional Provisions:**
   * **§5.1 (Determination Date Basis):** Changes to earnings disregard (§6.4.1(a)), income thresholds (§6.6.1), and sanctions (§10.5.2) are resolved based on the caseworker's decision date (`determination_date`).
   * **§5.2 (Event Occurrence Basis):** Changes to reporting periods (§4.3.2 and §9.1.4) are resolved based strictly on when the change of circumstances occurred (`event_date`), regardless of determination date.
@@ -15,7 +15,7 @@ This document logs key architectural decisions, assumptions, and future enhancem
 * **Annotating active rules:** Active clauses are injected with clear metadata flags (`amended: true` or `transitional: true`) and notes stating exactly which paragraph of the amendment is in force. This guarantees that the LLM has access to legal facts and cannot hallucinate rules.
 
 ## 3. Retrieval Design
-* **Lightweight Hybrid Retriever:** We built a custom pure-Python retriever in `Src/retriever.py` to avoid complex databases. It combines:
+* **Lightweight TF-IDF Retriever with Section-ID Boosting:** We built a custom pure-Python retriever in `Src/retriever.py` to avoid complex databases. It combines:
   1. Standard TF-IDF word frequency ranking across active policy text.
   2. Exact Section ID Boost (+15.0 score boost) if a specific section ID (e.g. §6.4.1) is typed in the question.
   3. Forced retrieval of any section pattern explicitly requested in the query.
